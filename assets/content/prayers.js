@@ -45,6 +45,50 @@ export const prayers = [
     ],
   },
   {
+    id: 'victorious-cross',
+    title: 'Prayer of the Victorious Cross',
+    needs: ['deliverance', 'attack'],
+    blocks: [
+      { type: 'paragraph', text: "This prayer is for the moment a spirit is manifesting in a person: reacting to prayer, or to the name of Jesus, as spirits did before Jesus (Mark 1:23-26). It begins with who God is and what the cross accomplished, then speaks directly to the spirit in the name of Jesus." },
+      { type: 'paragraph', text: "It rests on what Christ has already won, not on volume, force, or technique. If anyone is at risk of harm, call emergency services; prayer never replaces urgent care." },
+      { type: 'anchor', label: 'Key Scriptures', text: 'Mark 1:25, Luke 4:35-36, Colossians 2:15, Hebrews 2:14-15, 1 John 3:8' },
+      { type: 'guide', href: 'victorious-cross-prayer.html', label: 'View Complete Prayer Guide →' },
+    ],
+  },
+  {
+    id: 'occult-ties',
+    title: 'Prayer for Release from Occult Ties',
+    needs: ['deliverance', 'condemned'],
+    blocks: [
+      { type: 'paragraph', text: "This prayer is for after a person has [renounced](renunciations.html) involvement in witchcraft, divination, spirit guides, sorcery, or other forbidden practices. Renunciation is the person turning back to God; this prayer then speaks to any spirit that gained access through those practices and declares that access withdrawn." },
+      { type: 'paragraph', text: 'Forgiveness comes first: a person who has turned back to God stands under no condemnation in Christ (Romans 8:1).' },
+      { type: 'anchor', label: 'Key Scriptures', text: 'Deuteronomy 18:10-12, Acts 19:18-19, Colossians 2:14-15, Romans 8:1, Galatians 5:1' },
+      { type: 'guide', href: 'occult-ties-prayer.html', label: 'View Complete Prayer Guide →' },
+    ],
+  },
+  {
+    id: 'torment-and-fear',
+    title: 'Prayer for Release from Torment and Fear',
+    needs: ['anxious', 'deliverance'],
+    blocks: [
+      { type: 'paragraph', text: "This prayer is for fear, torment, or compulsion that persists after prayer and renunciation. It is gentler in tone: it begins with the comfort of God, speaks to any spirit of fear or torment, and asks for healing in every way it is needed." },
+      { type: 'paragraph', text: 'Persistent fear and distress can have many causes, and not all suffering is demonic. Pray this alongside, never instead of, medical and counseling care.' },
+      { type: 'anchor', label: 'Key Scriptures', text: '2 Timothy 1:7, Luke 8:35, Psalm 34:18, Philippians 4:6-7, Isaiah 26:3' },
+      { type: 'guide', href: 'torment-and-fear-prayer.html', label: 'View Complete Prayer Guide →' },
+    ],
+  },
+  {
+    id: 'self-deliverance',
+    title: 'Prayer of Self-Deliverance',
+    needs: ['attack', 'deliverance'],
+    blocks: [
+      { type: 'paragraph', text: "This is a first-person prayer for a believer praying over themselves. It affirms that the regenerated spirit is secure in Christ and cannot be indwelt by demons ([Article 13](index.html#/beliefs?article=13)), then speaks to any evil spirit that has influenced the mind, body, or choices, and asks the Holy Spirit to fill what is cleared." },
+      { type: 'paragraph', text: 'You are not praying to become safe: your spirit is already secure in Christ. This prayer aligns your mind and body with that truth.' },
+      { type: 'anchor', label: 'Key Scriptures', text: 'James 4:7, Luke 10:19, Romans 8:1, Colossians 1:13, 1 Corinthians 6:19-20' },
+      { type: 'guide', href: 'self-deliverance-prayer.html', label: 'View Complete Prayer Guide →' },
+    ],
+  },
+  {
     id: 'crucified-cross',
     title: 'The Crucified Cross',
     needs: ['condemned', 'closer'],

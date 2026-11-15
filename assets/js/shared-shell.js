@@ -4,7 +4,7 @@
   const practiceLinks = [ ['All practices', 'practices.html'], ['Daily exercises', 'exercises.html'], ['Renunciations', 'renunciations.html'] ];
   // Prayer guides, shown in the Prayers menu and footer. To add a prayer, add a line here,
   // then run: node scripts/sync-shell.mjs
-  const prayerLinks = [ ['Banishing and clearing', 'banishing-and-clearing.html'], ['Heavenly places', 'heavenly-places-prayer.html'], ['Exorcism', 'exorcism-prayer.html'] ];
+  const prayerLinks = [ ['Banishing and clearing', 'banishing-and-clearing.html'], ['Heavenly places', 'heavenly-places-prayer.html'], ['Exorcism', 'exorcism-prayer.html'], ['Victorious cross', 'victorious-cross-prayer.html'], ['Occult ties', 'occult-ties-prayer.html'], ['Torment and fear', 'torment-and-fear-prayer.html'], ['Self-deliverance', 'self-deliverance-prayer.html'] ];
   const prayerMenuLinks = [ ['All prayers', 'prayers.html'], ...prayerLinks ];
   const appHref = (route) => `index.html#${route}`;
   function header({routePath = '/', user = null, pages = []} = {}) {
