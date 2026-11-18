@@ -6,6 +6,9 @@
   // then run: node scripts/sync-shell.mjs
   const prayerLinks = [ ['Banishing and clearing', 'banishing-and-clearing.html'], ['Heavenly places', 'heavenly-places-prayer.html'], ['Exorcism', 'exorcism-prayer.html'], ['Victorious cross', 'victorious-cross-prayer.html'], ['Occult ties', 'occult-ties-prayer.html'], ['Torment and fear', 'torment-and-fear-prayer.html'], ['Self-deliverance', 'self-deliverance-prayer.html'] ];
   const prayerMenuLinks = [ ['All prayers', 'prayers.html'], ...prayerLinks ];
+  // Library categories, shown in the Library menu. Each is its own page.
+  const libraryLinks = [ ['Bibles', 'bibles.html'], ['Videos', 'videos.html'], ['Books', 'books.html'], ['Music', 'music.html'] ];
+  const libraryMenuLinks = [ ['All library', 'library.html'], ...libraryLinks ];
   const appHref = (route) => `index.html#${route}`;
   function header({routePath = '/', user = null, pages = []} = {}) {
     const active = (path) => routePath === path || (path !== '/' && routePath.startsWith(path + '/'));
@@ -23,6 +26,7 @@
           ${link('Beliefs', appHref('/beliefs'), active('/beliefs'))}
           ${menu('Practice', practiceLinks)}
           ${menu('Prayers', prayerMenuLinks)}
+          ${menu('Library', libraryMenuLinks)}
           ${link('Blog', appHref('/blog'), active('/blog'))}
           ${link('Forum', appHref('/forum'), active('/forum') || active('/thread'))}
           ${link('Contact', appHref('/contact'), active('/contact'))}
@@ -35,7 +39,7 @@
   function footer() {
     return `<footer class="site-footer"><div class="footer-grid">
       <div><a class="footer-brand" href="${appHref('/')}">✝ Our church</a><p>Rooted in grace.<br>Formed by the words of Christ.<br>Lived in community.</p></div>
-      <div><h2>Discover</h2><a href="about.html">Our church community</a><a href="${appHref('/beliefs')}">What we believe</a><a href="${appHref('/blog')}">Reflections &amp; writing</a></div>
+      <div><h2>Discover</h2><a href="about.html">Our church community</a><a href="${appHref('/beliefs')}">What we believe</a><a href="library.html">Library</a><a href="${appHref('/blog')}">Reflections &amp; writing</a></div>
       <div><h2>Practice</h2><a href="practices.html">Practice library</a><a href="exercises.html">Daily exercises</a><a href="renunciations.html">Renunciations</a></div>
       <div><h2>Prayers</h2>${prayerMenuLinks.map(([label, href]) => `<a href="${href}">${escape(label)}</a>`).join('')}</div>
       <div><h2>Connect</h2><a href="${appHref('/forum')}">Community forum</a><a href="${appHref('/contact')}">Contact</a><a href="${appHref('/login')}">Member sign in</a><a href="docs/christian-jutsu-framework-v2.1.md" download>Doctrinal framework ↗</a></div>

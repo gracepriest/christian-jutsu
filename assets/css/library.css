@@ -1,0 +1,26 @@
+/* Library: hub tiles, category pages, video cards. Loaded by library.html, videos.html, bibles.html, books.html and music.html. */
+.library-wrap { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+.library-crumb { display: inline-block; margin-bottom: 1.5rem; color: var(--soft-blue); text-decoration: none; }
+.library-crumb:hover { text-decoration: underline; }
+
+.library-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+.library-tile { display: block; background: white; padding: 2rem 1.5rem; border-radius: 10px; text-align: center; text-decoration: none; color: inherit; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); border-top: 5px solid var(--primary-gold); transition: transform .15s ease, box-shadow .15s ease; }
+.library-tile:hover, .library-tile:focus-visible { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14); }
+.library-tile-icon { display: block; font-size: 2.6rem; margin-bottom: .75rem; }
+.library-tile h2 { color: var(--soft-blue); margin-bottom: .5rem; }
+.library-tile p { color: var(--text-light); font-size: .95rem; }
+
+.library-empty { background: white; padding: 2.5rem 2rem; border-radius: 10px; text-align: center; border-left: 5px solid var(--primary-gold); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+.library-empty p { color: var(--text-light); }
+
+.video-card { background: white; padding: 1.75rem; margin-bottom: 2rem; border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); border-left: 5px solid var(--primary-gold); }
+.video-card h2 { color: var(--soft-blue); margin-bottom: 1rem; }
+.video-embed { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 6px; overflow: hidden; }
+.video-embed iframe, .video-play { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-play { background-color: #000; background-size: cover; background-position: center; cursor: pointer; padding: 0; }
+.video-play-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 72px; height: 72px; line-height: 72px; border-radius: 50%; background: rgba(0, 0, 0, .65); color: white; font-size: 1.8rem; text-align: center; padding-left: 5px; transition: background .15s ease; }
+.video-play:hover .video-play-icon, .video-play:focus-visible .video-play-icon { background: var(--primary-gold); }
+.video-meta { margin-top: .75rem; color: var(--text-light); font-size: .95rem; }
+.video-transcript { margin-top: 1rem; }
+.video-transcript summary { cursor: pointer; color: var(--soft-blue); font-weight: 600; }
+.video-transcript p { margin-top: .9rem; line-height: 1.7; }
