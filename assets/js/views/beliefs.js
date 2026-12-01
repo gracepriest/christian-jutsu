@@ -11,6 +11,28 @@ const articleTitles = [
   "The Principle of Abiding Power, and the Distinction Between Grace-Manifestation and Magic"
 ];
 
+// Videos shown under an article, keyed by article number. Kept here, not in the framework file,
+// so the doctrinal text and its download stay exactly as written.
+const articleVideos = {
+  1: [{
+    id: "V02DYlvM16Y",
+    title: "The True Nature of God: Episode 1",
+    speaker: "Andrew Wommack",
+    url: "https://www.youtube.com/watch?v=V02DYlvM16Y&list=PLOER0yhdOW6AS3ySA2hf-RgObFG_YEhUQ"
+  }]
+};
+
+function renderVideos(number) {
+  return (articleVideos[number] || []).map((video) => `
+    <section class="article-video mb-3" aria-label="Video: ${escapeHtml(video.title)}">
+      <h3 class="h5">Watch: ${escapeHtml(video.title)}</h3>
+      <div class="video-embed" data-video-id="${escapeHtml(video.id)}" data-title="${escapeHtml(video.title)}">
+        <button class="video-play" type="button" aria-label="Play video: ${escapeHtml(video.title)}" style="background-image: url('https://i.ytimg.com/vi/${escapeHtml(video.id)}/hqdefault.jpg')"><span class="video-play-icon" aria-hidden="true">▶</span></button>
+      </div>
+      <p class="video-meta">Teaching by ${escapeHtml(video.speaker)}. <a href="${escapeHtml(video.url)}" target="_blank" rel="noopener">Watch the series on YouTube ↗</a></p>
+    </section>`).join("");
+}
+
 function renderBlocks(blocks) {
   return blocks.map((block) => {
     if (block.type === "heading") return `<h3 class="h5">${escapeHtml(block.text)}</h3>`;
@@ -79,6 +101,7 @@ export function renderBeliefsView(query = {}) {
             <summary class="p-4"><span class="article-number">Article ${article.number}</span><span class="h5">${escapeHtml(articleTitles[article.number - 1])}</span></summary>
             <div class="card-body p-4">
               ${renderBlocks(article.blocks)}
+              ${renderVideos(article.number)}
               <a class="article-permalink" href="index.html#/beliefs?article=${article.number}" data-belief-link="${article.number}" aria-label="Link to Article ${article.number}">Link to this article</a>
             </div>
           </details>`).join("")}
