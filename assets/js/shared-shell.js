@@ -2,10 +2,15 @@
 (() => {
   const escape = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const practiceLinks = [ ['All practices', 'practices.html'], ['Daily exercises', 'exercises.html'], ['Renunciations', 'renunciations.html'] ];
-  // Prayer guides, shown in the Prayers menu and footer. To add a prayer, add a line here,
-  // then run: node scripts/sync-shell.mjs
+  // Every prayer guide page. The menu shows only the first three, so put the featured ones first.
+  // To add a guide page, add it here, then run: node scripts/sync-shell.mjs
   const prayerLinks = [ ['Banishing and clearing', 'banishing-and-clearing.html'], ['Heavenly places', 'heavenly-places-prayer.html'], ['Exorcism', 'exorcism-prayer.html'], ['Victorious cross', 'victorious-cross-prayer.html'], ['Occult ties', 'occult-ties-prayer.html'], ['Torment and fear', 'torment-and-fear-prayer.html'], ['Self-deliverance', 'self-deliverance-prayer.html'] ];
-  const prayerMenuLinks = [ ['All prayers', 'prayers.html'], ...prayerLinks ];
+  // The three praises featured in the menu. All praises live on praise.html.
+  const praiseLinks = [ ['The Glory of Jesus Christ', 'praise.html#glory-of-jesus-christ'], ['Thanksgiving for the Finished Work', 'praise.html#thanksgiving-for-the-finished-work'], ['The Majesty and Fullness of God', 'praise.html#majesty-and-fullness-of-god'] ];
+  const worshipColumns = [
+    { heading: 'Prayers', links: prayerLinks.slice(0, 3), all: ['View all prayers', 'prayers.html'] },
+    { heading: 'Praise &amp; Worship', links: praiseLinks, all: ['View all praise', 'praise.html'] },
+  ];
   // Library categories, shown in the Library menu. Each is its own page.
   const libraryLinks = [ ['Bibles', 'bibles.html'], ['Videos', 'videos.html'], ['Books', 'books.html'], ['Music', 'music.html'] ];
   const libraryMenuLinks = [ ['All library', 'library.html'], ...libraryLinks ];
@@ -16,6 +21,12 @@
     // A menu is highlighted when the current page is one of its links; links with a # are ignored.
     const isPage = (href) => !href.includes('#') && routePath === '/' + href.replace('.html', '');
     const menu = (title, links) => `<details class="nav-group${links.some(([, href]) => isPage(href)) ? ' is-active' : ''}"><summary>${title} <span aria-hidden="true">⌄</span></summary><div class="nav-panel">${links.map(([label, href]) => link(label, href, isPage(href))).join('')}</div></details>`;
+    // Two short columns. It stays highlighted on any prayer guide, including ones not featured.
+    const worshipMenu = () => {
+      const current = ['prayers.html', 'praise.html', ...prayerLinks.map(([, href]) => href)].some(isPage);
+      const column = ({heading, links, all}) => `<div class="nav-column"><p class="nav-heading">${heading}</p>${links.map(([label, href]) => link(label, href, isPage(href))).join('')}<p class="nav-all">${link(all[0] + ' →', all[1], isPage(all[1]))}</p></div>`;
+      return `<details class="nav-group${current ? ' is-active' : ''}"><summary>Prayer &amp; Praise <span aria-hidden="true">⌄</span></summary><div class="nav-panel nav-columns">${worshipColumns.map(column).join('')}</div></details>`;
+    };
     return `<a class="skip-link" href="#main-content">Skip to content</a>
       <header class="site-header"><div class="site-header-inner">
         <a class="site-brand" href="${appHref('/')}" aria-label="Christian Jutsu home"><span class="brand-mark" aria-hidden="true">✝</span><span>Christian Jutsu<small>FAITH LIVED DAILY</small></span></a>
@@ -25,7 +36,7 @@
           ${link('About', 'about.html', active('/about'))}
           ${link('Beliefs', appHref('/beliefs'), active('/beliefs'))}
           ${menu('Practice', practiceLinks)}
-          ${menu('Prayers', prayerMenuLinks)}
+          ${worshipMenu()}
           ${menu('Library', libraryMenuLinks)}
           ${link('Blog', appHref('/blog'), active('/blog'))}
           ${link('Forum', appHref('/forum'), active('/forum') || active('/thread'))}
@@ -41,7 +52,7 @@
       <div><a class="footer-brand" href="${appHref('/')}">✝ Our church</a><p>Rooted in grace.<br>Formed by the words of Christ.<br>Lived in community.</p></div>
       <div><h2>Discover</h2><a href="about.html">Our church community</a><a href="${appHref('/beliefs')}">What we believe</a><a href="library.html">Library</a><a href="${appHref('/blog')}">Reflections &amp; writing</a></div>
       <div><h2>Practice</h2><a href="practices.html">Practice library</a><a href="exercises.html">Daily exercises</a><a href="renunciations.html">Renunciations</a></div>
-      <div><h2>Prayers</h2>${prayerMenuLinks.map(([label, href]) => `<a href="${href}">${escape(label)}</a>`).join('')}</div>
+      <div><h2>Prayer &amp; Praise</h2><a href="prayers.html">All prayers</a><a href="praise.html">All praise</a></div>
       <div><h2>Connect</h2><a href="${appHref('/forum')}">Community forum</a><a href="${appHref('/contact')}">Contact</a><a href="${appHref('/login')}">Member sign in</a><a href="docs/christian-jutsu-framework-v2.1.md" download>Doctrinal framework ↗</a></div>
     </div><div class="footer-bottom"><span>© ${new Date().getFullYear()} Christian Jutsu</span><span>May grace and peace be with you.</span></div></footer>`;
   }
